@@ -1,0 +1,18 @@
+import {createRequire} from 'module'; const {chromium}=createRequire('/pwcache/')('playwright');
+const W=process.env.CATRACA_WEB, D='/work/docs/F06-checkin-cancelamento/eval-screenshots-2026-11-28T19-56-57Z';
+const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1000,height:900}});
+p.on('dialog',d=>d.accept());
+await p.goto(W+'/entrar/'); await p.fill('input[name=email]','organizador.a@catraca.test'); await p.fill('input[name=password]','Catraca@123');
+await p.click('button[type=submit]'); await p.waitForLoadState();
+await p.goto(W+'/organizador/eventos/evt_ko4xf2y0/'); await p.screenshot({path:D+'/01-gestao-paineis.png',fullPage:true});
+await p.fill('#checkin-code','FVVJGTNS'); await p.click('text=Registrar entrada'); await p.waitForLoadState();
+console.log('checkin msg:', await p.locator('#checkin-result').innerText());
+await p.screenshot({path:D+'/02-checkin-liberada.png',fullPage:true});
+await p.fill('#checkin-code','FVVJGTNS'); await p.click('text=Registrar entrada'); await p.waitForLoadState();
+console.log('checkin2 msg:', await p.locator('#checkin-result').innerText());
+console.log('cancel btn before:', await p.locator('button:has-text("Cancelar evento")').count());
+await p.click('button:has-text("Cancelar evento")'); await p.waitForLoadState();
+console.log('cancel btn after:', await p.locator('button:has-text("Cancelar evento")').count());
+console.log('Evento cancelado visible:', await p.locator('text=Evento cancelado').first().isVisible());
+await p.screenshot({path:D+'/03-evento-cancelado.png',fullPage:true});
+await b.close();
