@@ -1,0 +1,7 @@
+Django==5.2.19
+gunicorn==27.0.1
+psycopg[binary]==3.3.9
+pytest==9.2.0
+pytest-django==4.14.0
+pytest-timeout==2.4.0
+ruff==0.17.6

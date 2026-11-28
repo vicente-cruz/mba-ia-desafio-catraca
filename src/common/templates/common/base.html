@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Catraca{% endblock %}</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:1rem auto;padding:0 1rem}nav a{margin-right:1rem}.err{color:#b00020}.ok{color:#176f2c}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem}</style>
+</head>
+<body>
+<nav>
+  <a href="/">Catraca</a>
+  {% block nav %}{% endblock %}
+  {% if user.is_authenticated %}<span>{{ user.get_username }}</span>
+  <form method="post" action="/sair/" style="display:inline">{% csrf_token %}<button type="submit">Sair</button></form>
+  {% else %}<a href="/entrar/">Entrar</a> <a href="/cadastro/">Cadastrar</a>{% endif %}
+</nav>
+<hr>
+{% for m in messages %}<p class="{{ m.tags }}">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</body>
+</html>

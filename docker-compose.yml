@@ -1,0 +1,44 @@
+# Isolamento por worktree: COMPOSE_PROJECT_NAME e CATRACA_WEB_PORT vêm de scripts/env.sh.
+# O banco NÃO publica porta no host.
+x-app: &app
+  build: .
+  environment: &env
+    DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-insecure-key-catraca}
+    PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-demo-partner-key}
+    GATEWAY_MODE: ${GATEWAY_MODE:-default}
+    DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  web:
+    <<: *app
+    command: ["web"]
+    ports:
+      - "${CATRACA_WEB_PORT:-8000}:8000"
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  worker:
+    <<: *app
+    command: ["worker"]
+    depends_on:
+      web: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  dbdata:

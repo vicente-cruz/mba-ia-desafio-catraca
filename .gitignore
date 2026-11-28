@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.local
+.pids/
+.claude/skills/
+.claude/worktrees/
+.worktrees/
+.diario/
+*.log
+.DS_Store
+# Materiais do curso (scaffold do professor) e enunciado integral: manter somente local
+mba-ia-videomax-harness-scaffold.tar.gz
+ENUNCIADO.md
+PROMPT-EXECUTOR.md
