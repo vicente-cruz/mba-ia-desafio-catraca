@@ -25,15 +25,15 @@
       "dependencies": [
         "F01"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "branch": null,
+      "branch": "feature/F02-gestao-eventos",
       "pr": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": null,
-      "completed_at": null
+      "report_path": "docs/F02-gestao-eventos/eval-report-2026-11-28T18-55-42Z.md",
+      "started_at": "2026-11-28T18:49:00Z",
+      "updated_at": "2026-11-28T19:00:00Z",
+      "completed_at": "2026-11-28T19:00:00Z"
     },
     "F03": {
       "name": "Núcleo de compras e pagamentos",
