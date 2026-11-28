@@ -1,0 +1,20 @@
+{% extends "common/base.html" %}
+{% load events_tags %}
+{% block title %}Meus eventos · Catraca{% endblock %}
+{% block content %}
+<h1>Meus eventos</h1>
+<p><a href="/organizador/eventos/novo/">Novo evento</a></p>
+{% if events %}
+<table>
+  <tr><th>Evento</th><th>Início</th><th>Preço</th><th>Status</th></tr>
+  {% for e in events %}
+  <tr>
+    <td><a href="/organizador/eventos/{{ e.public_id }}/">{{ e.name }}</a></td>
+    <td>{{ e.starts_at|date:"d/m/Y H:i" }}</td>
+    <td>{{ e.price_cents|brl }}</td>
+    <td>{{ e.get_status_display }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>Você ainda não tem eventos.</p>{% endif %}
+{% endblock %}

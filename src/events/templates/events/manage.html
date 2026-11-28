@@ -1,0 +1,22 @@
+{% extends "common/base.html" %}
+{% load events_tags %}
+{% block title %}{{ event.name }} · Catraca{% endblock %}
+{% block content %}
+<p><a href="/organizador/">Meus eventos</a></p>
+{% if event.status == "cancelled" %}<p class="err"><strong>Evento cancelado</strong></p>{% endif %}
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<h1>{{ event.name }}</h1>
+<dl>
+  <dt>Código</dt><dd>{{ event.public_id }}</dd>
+  <dt>Data</dt><dd>{{ event.starts_at|date:"d/m/Y H:i" }}</dd>
+  <dt>Local</dt><dd>{{ event.location }}</dd>
+  <dt>Lotação</dt><dd>{{ event.capacity }}</dd>
+  <dt>Preço</dt><dd>{{ event.price_cents|brl }}</dd>
+  <dt>Status</dt><dd>{{ event.get_status_display }}</dd>
+</dl>
+{% if can_edit %}<p><a href="/organizador/eventos/{{ event.public_id }}/editar/">Editar</a></p>{% endif %}
+{% if can_publish %}
+<form method="post" action="/organizador/eventos/{{ event.public_id }}/publicar/">{% csrf_token %}<button type="submit">Publicar</button></form>
+{% endif %}
+{% for name, html in panels %}<section data-panel="{{ name }}">{{ html }}</section>{% endfor %}
+{% endblock %}
