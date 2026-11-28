@@ -5,11 +5,13 @@ from .models import User
 
 
 class SignupForm(forms.Form):
-    name = forms.CharField(max_length=120, error_messages={"required": "Informe o seu nome"})
+    name = forms.CharField(label="Nome", max_length=120, error_messages={"required": "Informe o seu nome"})
     email = forms.EmailField(
+        label="E-mail",
         error_messages={"required": "Informe um e-mail válido", "invalid": "Informe um e-mail válido"}
     )
     password = forms.CharField(
+        label="Senha",
         strip=False,
         widget=forms.PasswordInput,
         error_messages={"required": "A senha deve ter ao menos 8 caracteres"},
