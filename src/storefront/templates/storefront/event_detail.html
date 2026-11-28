@@ -1,0 +1,22 @@
+{% extends "common/base.html" %}
+{% block title %}{{ event.name }} · Catraca{% endblock %}
+{% block nav %}{% if user.is_authenticated and user.role == "participant" %}<a href="/meus-ingressos/">Meus ingressos</a>{% endif %}{% endblock %}
+{% block content %}
+<h1>{{ event.name }}</h1>
+<p>{{ event.starts_at|date:"d/m/Y H:i" }} · {{ event.location }}</p>
+<p>{{ price }}</p>
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+{% if sold_out %}
+<p><strong>Ingressos esgotados</strong></p>
+{% else %}
+<p>{{ seats }} vaga{{ seats|pluralize }}</p>
+{% if can_buy %}
+<form method="post" action="/eventos/{{ event.public_id }}/comprar/">{% csrf_token %}
+  <label>Número do cartão <input name="card_number" inputmode="numeric" autocomplete="off" maxlength="16"></label>
+  <button type="submit">Comprar</button>
+</form>
+{% elif not user.is_authenticated %}
+<p><a href="/entrar/?next=/eventos/{{ event.public_id }}/">Entre</a> para comprar.</p>
+{% endif %}
+{% endif %}
+{% endblock %}
