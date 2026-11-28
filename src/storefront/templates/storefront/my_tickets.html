@@ -1,0 +1,14 @@
+{% extends "common/base.html" %}
+{% block title %}Meus ingressos · Catraca{% endblock %}
+{% block nav %}<a href="/meus-ingressos/">Meus ingressos</a>{% endblock %}
+{% block content %}
+<h1>Meus ingressos</h1>
+{% if rows %}
+<table>
+  <tr><th>Evento</th><th>Status</th><th>Código</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.ticket.event.name }}</td><td>{{ r.label }}</td><td>{{ r.ticket.code }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>Você ainda não tem ingressos.</p>{% endif %}
+{% endblock %}
