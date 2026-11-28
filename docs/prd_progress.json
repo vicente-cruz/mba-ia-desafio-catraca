@@ -8,15 +8,15 @@
       "priority": 1,
       "wave": 1,
       "dependencies": [],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "branch": null,
+      "branch": "feature/F01-autenticacao-perfis",
       "pr": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": null,
-      "completed_at": null
+      "report_path": "docs/F01-autenticacao-perfis/eval-report-2026-11-28T18-47-04Z.md",
+      "started_at": "2026-11-28T18:47:16Z",
+      "updated_at": "2026-11-28T18:47:16Z",
+      "completed_at": "2026-11-28T18:47:16Z"
     },
     "F02": {
       "name": "Gestão e publicação de eventos",
