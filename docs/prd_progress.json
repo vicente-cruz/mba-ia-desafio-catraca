@@ -119,15 +119,15 @@
         "F05",
         "F06"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 3,
       "failure_reason": null,
-      "branch": null,
-      "pr": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": null,
-      "completed_at": null
+      "branch": "feature/F07-painel-evento",
+      "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/4",
+      "report_path": "docs/F07-painel-evento/eval-report-2026-11-28T20-40-58Z.md",
+      "started_at": "2026-11-28T19:55:00Z",
+      "updated_at": "2026-11-28T20:50:00Z",
+      "completed_at": "2026-11-28T20:50:00Z"
     }
   }
 }
