@@ -62,15 +62,15 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "branch": null,
-      "pr": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": null,
-      "completed_at": null
+      "branch": "feature/F04-vitrine-meus-ingressos",
+      "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/1",
+      "report_path": "docs/F04-vitrine-meus-ingressos/eval-report-2026-11-28T19-55-00Z.md",
+      "started_at": "2026-11-28T19:47:00Z",
+      "updated_at": "2026-11-28T20:05:00Z",
+      "completed_at": "2026-11-28T20:05:00Z"
     },
     "F05": {
       "name": "API de parceiros",
@@ -80,15 +80,15 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "branch": null,
-      "pr": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": null,
-      "completed_at": null
+      "branch": "feature/F05-api-parceiros",
+      "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/2",
+      "report_path": "docs/F05-api-parceiros/eval-report-2026-11-28T19-53-17Z.md",
+      "started_at": "2026-11-28T19:47:00Z",
+      "updated_at": "2026-11-28T20:10:00Z",
+      "completed_at": "2026-11-28T20:10:00Z"
     },
     "F06": {
       "name": "Check-in e cancelamento",
