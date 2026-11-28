@@ -98,15 +98,15 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "branch": null,
-      "pr": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": null,
-      "completed_at": null
+      "branch": "feature/F06-checkin-cancelamento",
+      "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/3",
+      "report_path": "docs/F06-checkin-cancelamento/eval-report-2026-11-28T19-58-30Z.md",
+      "started_at": "2026-11-28T19:48:00Z",
+      "updated_at": "2026-11-28T20:15:00Z",
+      "completed_at": "2026-11-28T20:15:00Z"
     },
     "F07": {
       "name": "Painel do evento",
