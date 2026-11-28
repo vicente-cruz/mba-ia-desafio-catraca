@@ -86,7 +86,7 @@ def test_sold_out(make_event):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("card", ["123", "400000000000000A", "40000000000000031", "", None, "４００００００００００００３"])
+@pytest.mark.parametrize("card", ["123", "400000000000000A", "40000000000000031", "", None, "\uff14" * 16])
 def test_invalid_card(make_event, card):
     event = make_event()
     with pytest.raises(InvalidPurchase):
@@ -155,7 +155,10 @@ def test_lookups_and_stats(make_event):
     assert services.get_ticket(t.public_id) == t
     assert services.get_ticket_by_code(t.code.lower()) == t
     assert services.get_ticket("tkt_nope") is None
-    mk = lambda **kw: Ticket.objects.create(event=event, price_cents=10000, channel="api", buyer_email=EMAIL, **kw)  # noqa: E731
+
+    def mk(**kw):
+        return Ticket.objects.create(event=event, price_cents=10000, channel="api", buyer_email=EMAIL, **kw)
+
     mk(status="confirmed", checked_in=True)
     mk(status="confirmed")
     mk(status="refunded")
@@ -172,7 +175,8 @@ def test_r03_with_real_tickets(make_event, organizer):
 
     def edit(cap):
         return update_event(event.public_id, organizer, {
-            "name": "Show", "starts_at": event.starts_at, "location": "Bar", "capacity": cap, "price_cents": 10000,
+            "name": "Show", "starts_at": event.starts_at, "location": "Bar",
+            "capacity": cap, "price_cents": 10000,
         })
 
     with pytest.raises(CapacityBelowOccupied, match=r"\(3\)"):
