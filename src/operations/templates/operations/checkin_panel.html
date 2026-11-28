@@ -1,0 +1,8 @@
+<h2>Check-in</h2>
+<form method="post" action="/organizador/eventos/{{ event.public_id }}/checkin/">
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+  <label for="checkin-code">Código do ingresso</label>
+  <input id="checkin-code" name="code" type="text" autocomplete="off" required>
+  <button type="submit">Registrar entrada</button>
+</form>
+{% if result %}<p id="checkin-result" class="{% if result.ok %}ok{% else %}err{% endif %}"><strong>{{ result.message }}</strong></p>{% endif %}

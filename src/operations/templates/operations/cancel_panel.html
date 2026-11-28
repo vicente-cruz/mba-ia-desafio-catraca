@@ -1,0 +1,9 @@
+<h2>Cancelamento</h2>
+{% if cancelled %}
+<p><strong>Evento cancelado</strong></p>
+{% else %}
+<form method="post" action="/organizador/eventos/{{ event.public_id }}/cancelar/" onsubmit="return confirm('Cancelar o evento? Esta ação é irreversível e estorna os ingressos confirmados.');">
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+  <button type="submit">Cancelar evento</button>
+</form>
+{% endif %}
