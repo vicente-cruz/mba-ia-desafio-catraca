@@ -55,10 +55,22 @@ Cada feature foi avaliada por um subagente novo, sem o histórico do implementad
 ## Paralelismo e PRs
 F01–F03 foram integradas por merge local (waves 1–3, sem paralelismo). A wave 4 (F04, F05, F06) foi desenvolvida em worktrees e ambientes Docker isolados e integrada por PRs: [#1 F04](https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/1), [#2 F05](https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/2), [#3 F06](https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/3); a F07 (wave 5) foi integrada pelo [#4](https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/4).
 
-Limitações honestas da wave paralela:
-- F04 e F05 sobrepõem no tempo (primeiros commits 16:41:38 e 16:41:24 -03:00, últimos 16:44:40 e 16:46:17). A F06 foi iniciada quando uma vaga de concorrência se liberou (limite simultâneo 2) e seu primeiro commit (16:46:40) é posterior aos últimos commits de F04 e F05; portanto a condição estrita de sobreposição não vale para a F06. Nenhum timestamp foi manipulado nem commit artificial criado.
-- As branches só foram publicadas depois da avaliação; os PRs foram abertos e mesclados em sequência (merge commit, sem squash), então as janelas de PR abertos não se sobrepõem.
+Evidência temporal da wave 4 (horários -03:00 dos commits de cada PR, `git log <base>..<branch>`):
+
+| PR | Primeiro commit | Último commit (inclui relatório) | Último commit de implementação |
+|---|---|---|---|
+| #1 F04 | 16:41:38 | 16:50:08 | 16:44:40 |
+| #2 F05 | 16:41:24 | 16:53:33 | 16:46:17 |
+| #3 F06 | 16:46:40 | 16:57:48 | 16:48:36 |
+
+Contando todos os commits de cada PR, o primeiro de cada um é estritamente anterior ao último dos outros dois. Contando só commits de implementação, F04 e F05 sobrepõem, mas o primeiro commit da F06 (16:46:40) é posterior ao último de implementação de F04 (16:44:40) e de F05 (16:46:17): a F06 só começou quando uma vaga do limite simultâneo (2) se liberou. Nenhum timestamp foi manipulado nem commit artificial criado.
+
+Limitação: as branches só foram publicadas depois da avaliação; os PRs #1–#3 foram abertos e mesclados em sequência (merge commit, sem squash), então as janelas de PR aberto no GitHub não se sobrepõem, embora o trabalho nas branches tenha sido simultâneo.
 
 ## Limitações conhecidas
 - `partner_api/tests/test_concurrency.py::test_http_burst_exactly_capacity` (30 threads contra o `live_server` de teste) falhou 2 vezes em suítes completas rodadas enquanto outros containers disputavam a máquina; não foi reproduzido em 4 rodadas completas seguidas numa máquina ociosa nem isoladamente, e a causa não foi capturada (hipótese: sensibilidade a carga do servidor de teste, não overbooking; a mesma carga contra o Compose real deu 5×202/25×409 em todas as rodadas).
 - `source scripts/env.sh` em zsh resolve a raiz errada (usa `BASH_SOURCE`); os scripts `up/down/gates` não são afetados (use `bash -c` para carregá-lo manualmente).
+- Os horários escritos no cabeçalho de alguns relatórios de avaliação (F01 rodada 1, F04, F06) são os que o avaliador declarou e podem ser posteriores ao commit que os criou; como relatórios são imutáveis, não foram alterados. O horário confiável é o do commit (`git log`). Os horários de `docs/prd_progress.json` são derivados dos commits de merge.
+
+## Validação final
+Fluxo do avaliador (passos 1–18) executado por um validador independente em clone limpo da `main` publicada (SHA `5806315`), em modo padrão com atrasos reais: todos PASS. Relatório e evidências em `docs/final-validation/`.
