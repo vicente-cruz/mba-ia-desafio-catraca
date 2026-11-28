@@ -34,7 +34,7 @@
 - then: seis rótulos e valores visíveis na página (screenshot), junto de editar/check-in/cancelar.
 
 #### `F07-HTTP-02` — receita com preço vigente (R03, R12)
-- given: E1 (lotação 2, R$ 100,00) publicado; compra C1 pela vitrine/UI (participante) e T2 pela API (`…0004`, recusa em ~35 s); T3 API `…0001`; depois editar lotação 3 e preço R$ 150,00; T4 API `…0001`; check-in de C1
+- given (ordem corrigida após relatório #1: com lotação 2, C1 e T2 pendente ocupam as duas vagas e T3 receberia 409; a lotação sobe antes de T3, como no passo 9 do enunciado): E1 (lotação 2, R$ 100,00) publicado; compra C1 pela vitrine/UI (participante) e T2 pela API (`…0004`, recusa em ~35 s); editar lotação para 3 (preço segue R$ 100,00); T3 API `…0001`; editar preço para R$ 150,00; T4 API `…0001`; check-in de C1
 - then: após T2 `declined`: Confirmados 3, Pendentes 0, Check-ins 1, Vagas disponíveis 0, Receita `R$ 350,00`, Estornados 0.
 
 #### `F07-HTTP-03` — cancelamento no painel (R11, R12)
