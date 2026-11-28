@@ -43,15 +43,15 @@
         "F01",
         "F02"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "branch": null,
+      "branch": "feature/F03-compras-pagamentos",
       "pr": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": null,
-      "completed_at": null
+      "report_path": "docs/F03-compras-pagamentos/eval-report-2026-11-28T19-37-10Z.md",
+      "started_at": "2026-11-28T19:05:00Z",
+      "updated_at": "2026-11-28T19:45:00Z",
+      "completed_at": "2026-11-28T19:45:00Z"
     },
     "F04": {
       "name": "Vitrine e Meus ingressos",
