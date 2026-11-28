@@ -3,7 +3,7 @@
 ## Prerequisites
 - **Runtime services**: `./scripts/up.sh` (web em `$WEB`, db, worker saudáveis). Em worktree, `$WEB` é o impresso por `up.sh`.
 - **Persistent state**: seed carregada (organizador A `organizador.a@catraca.test`, organizador B `organizador.b@catraca.test`, participante `participante@catraca.test`, senha `Catraca@123`).
-- **External dependencies**: `curl` (usar `--noproxy '*'`), `docker`, navegador/Playwright para itens de UI.
+- **External dependencies**: `curl` (usar `--noproxy '*'`), `docker`, Playwright para itens de UI, executado com `./scripts/browser.sh script.mjs` (Chromium em container; ver AGENTS.md).
 
 ## Quality gates
 - **gates** — `./scripts/gates.sh` — exit 0, pytest passa.
@@ -46,7 +46,7 @@
 
 #### `F01-HTTP-05` — login inválido e logout
 - when: POST `/entrar/` com senha errada; depois, logado, POST `/sair/`
-- then: 200 com "E-mail ou senha inválidos" (mesma mensagem para e-mail inexistente); após `/sair/` GET `/organizador/` redireciona para `/entrar/`.
+- then: 200 com "E-mail ou senha inválidos" (mesma mensagem para e-mail inexistente); após `/sair/`, GET `/` com o mesmo jar não mostra o e-mail do usuário e exibe o link "Entrar" (sessão encerrada).
 
 #### `F01-HTTP-06` — sem cadastro de organizador
 - when: POST cadastro com campo extra `role=organizer`

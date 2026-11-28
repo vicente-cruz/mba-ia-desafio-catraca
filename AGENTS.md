@@ -8,6 +8,7 @@ MVP de venda de ingressos (Django + PostgreSQL + worker, Docker Compose). Fonte 
 | Subir tudo (build, migrations, seed, readiness) | `./scripts/up.sh` |
 | Derrubar (`--clean` apaga também o volume do banco) | `./scripts/down.sh [--clean]` |
 | Gates (ruff, `manage.py check`, migrations em dia, pytest em PostgreSQL real) | `./scripts/gates.sh [args do pytest]` |
+| Navegador (Playwright em container, para UI/screenshots) | `./scripts/browser.sh script.mjs` — o script usa `import {createRequire} from 'module'; const {chromium}=createRequire('/pwcache/')('playwright')`; `$CATRACA_WEB` tem a URL; salvar screenshots sob o repositório (montado em `/work`) |
 | Comando Django | `docker compose run --rm --no-deps --entrypoint "" -w /app/src web python manage.py <cmd>` (após `source scripts/env.sh`) |
 
 Isolamento por worktree: `scripts/env.sh` deriva `COMPOSE_PROJECT_NAME` e `CATRACA_WEB_PORT` do caminho quando o diretório é um worktree git (main: projeto `catraca`, porta 8000). Pode-se fixar em `.env.local` (ignorado). O banco não publica porta. `WEB` e `API` são o mesmo endereço (`http://localhost:$CATRACA_WEB_PORT`).
