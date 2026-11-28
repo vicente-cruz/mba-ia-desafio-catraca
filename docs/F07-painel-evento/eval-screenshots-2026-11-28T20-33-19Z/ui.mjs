@@ -1,0 +1,20 @@
+import {createRequire} from 'module'; const {chromium}=createRequire('/pwcache/')('playwright');
+const W=process.env.CATRACA_WEB; const D='/work/docs/F07-painel-evento/eval-screenshots-2026-11-28T20-33-19Z'; 
+const E1='evt_siteo1th', E2='evt_v42xjang';
+const b=await chromium.launch(); 
+async function login(ctx,email){const p=await ctx.newPage(); await p.goto(W+'/entrar/'); await p.fill('input[name=email]',email); await p.fill('input[name=password]','Catraca@123'); await Promise.all([p.waitForNavigation(),p.click('button[type=submit]')]); return p;}
+const ca=await b.newContext({viewport:{width:1100,height:1000}}); const pa=await login(ca,'organizador.a@catraca.test');
+await pa.goto(W+'/organizador/eventos/'+E1+'/'); await pa.screenshot({path:D+'/ui01-painel.png',fullPage:true});
+const txt=await pa.innerText('body'); console.log('UI01', JSON.stringify(txt.replace(/\s+/g,' ')));
+for (const l of ['Confirmados','Pendentes','Check-ins','Vagas disponíveis','Receita','Estornados','Editar','Cancelar evento']) console.log(l, txt.includes(l));
+console.log('checkin form', await pa.locator('#checkin-code').count());
+await pa.goto(W+'/organizador/eventos/'+E2+'/'); await pa.screenshot({path:D+'/ui02-0-antes-compra.png',fullPage:true});
+const cp=await b.newContext(); const pp=await login(cp,'participante@catraca.test');
+await pp.goto(W+'/eventos/'+E2+'/'); await pp.fill('input[name=card_number]','1111222233330001'); await Promise.all([pp.waitForNavigation(),pp.click('button:has-text("Comprar")')]);
+console.log('after buy url', pp.url());
+await pa.goto(W+'/organizador/eventos/'+E2+'/'); await pa.screenshot({path:D+'/ui02-1-antes.png',fullPage:true});
+console.log('UI02 antes', (await pa.innerText('body')).replace(/\s+/g,' ').match(/Confirmados.*?Estornados \d+/)[0]);
+await new Promise(r=>setTimeout(r,6000));
+await pa.reload(); await pa.screenshot({path:D+'/ui02-2-depois.png',fullPage:true});
+console.log('UI02 depois', (await pa.innerText('body')).replace(/\s+/g,' ').match(/Confirmados.*?Estornados \d+/)[0]);
+await b.close();
