@@ -1,0 +1,4 @@
+<h2>Painel do evento</h2>
+<dl>
+{% for label, key, value in metrics %}  <dt>{{ label }}</dt><dd data-metric="{{ key }}">{{ value }}</dd>
+{% endfor %}</dl>
