@@ -63,7 +63,8 @@ def purchases(request, event_id):
         return json_error("event_not_available", 404)
     except SoldOut:
         return json_error("sold_out", 409)
-    return JsonResponse({"ticketId": ticket.public_id, "code": ticket.code, "status": ticket.status}, status=202)
+    payload = {"ticketId": ticket.public_id, "code": ticket.code, "status": ticket.status}
+    return JsonResponse(payload, status=202)
 
 
 @partner_endpoint("GET")
