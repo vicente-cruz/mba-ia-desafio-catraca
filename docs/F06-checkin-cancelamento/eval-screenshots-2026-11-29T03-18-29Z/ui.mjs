@@ -1,0 +1,22 @@
+import {createRequire} from 'module'; const {chromium}=createRequire('/pwcache/')('playwright');
+const WEB=process.env.CATRACA_WEB, EV='evt_j82ui6ml', CODE='AG7SFJWD', D='docs/F06-checkin-cancelamento/eval-screenshots-2026-11-29T03-18-29Z';
+const b=await chromium.launch();
+async function login(ctx,email){const p=await ctx.newPage();await p.goto(WEB+'/entrar/');await p.fill('input[name=email]',email);await p.fill('input[name=password]','Catraca@123');await Promise.all([p.waitForNavigation(),p.click('button[type=submit]')]);return p;}
+let ctx=await b.newContext(); let p=await login(ctx,'organizador.a@catraca.test');
+let r=await p.goto(WEB+'/organizador/eventos/'+EV+'/'); console.log('A gestao',r.status(),p.url());
+console.log('panel checkin',await p.locator('[data-panel=checkin] form').count(),'btn cancelar',await p.locator('button:has-text("Cancelar evento")').count());
+await p.screenshot({path:D+'/01-dono-gestao-paineis.png',fullPage:true});
+await p.fill('#checkin-code',CODE); await Promise.all([p.waitForNavigation(),p.click('button:has-text("Registrar entrada")')]);
+console.log('msg:',(await p.locator('#checkin-result').innerText()));
+await p.screenshot({path:D+'/02-dono-checkin-mensagem.png',fullPage:true});
+p.on('dialog',d=>d.accept());
+await Promise.all([p.waitForNavigation(),p.click('button:has-text("Cancelar evento")')]);
+console.log('after cancel url',p.url(),'btn cancelar',await p.locator('button:has-text("Cancelar evento")').count(),'texto Evento cancelado',await p.locator('text=Evento cancelado').count());
+await p.screenshot({path:D+'/03-dono-apos-cancelar.png',fullPage:true});
+ctx=await b.newContext(); p=await login(ctx,'participante@catraca.test');
+r=await p.goto(WEB+'/organizador/eventos/'+EV+'/'); console.log('participante',r.status(),p.url(),'paineis',await p.locator('[data-panel]').count());
+await p.screenshot({path:D+'/04-participante-403.png',fullPage:true});
+ctx=await b.newContext(); p=await ctx.newPage();
+r=await p.goto(WEB+'/organizador/eventos/'+EV+'/'); console.log('visitante',r.status(),p.url(),'paineis',await p.locator('[data-panel]').count());
+await p.screenshot({path:D+'/05-visitante-login.png',fullPage:true});
+await b.close();

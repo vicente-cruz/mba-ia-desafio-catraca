@@ -18,7 +18,7 @@
 | F04-AC5 | F04-HTTP-04 |
 | F04-AC6 | F04-HTTP-05 |
 | F04-AC7 | F04-HTTP-06 |
-| X-F01-F04-1 | F04-UI-02, F04-HTTP-06 |
+| X-F01-F04-1 | F04-UI-02, F04-HTTP-04, F04-HTTP-06 |
 | X-F02-F04-1 | F04-HTTP-01 |
 | X-F03-F04-1 | F04-HTTP-02, F04-HTTP-03, F04-UI-02 |
 
@@ -29,6 +29,10 @@
 - given: eventos: rascunho D, publicado P (lotação 3, R$ 50,00), outro publicado depois marcado `cancelled` via ORM (C)
 - when: GET `/` sem login; depois publicar D; depois editar o nome de P
 - then: 200 mostrando P (nome, data, local, `R$ 50,00`, 3 vagas), sem D e sem C; após publicar, D aparece; nome editado aparece.
+- when (cancelado sai da vitrine): antes de marcar C como `cancelled`, GET `/` com C ainda publicado; marcar C `cancelled` (ORM) e repetir GET `/`
+- then (cancelado sai da vitrine): o GET anterior ao cancelamento mostra C; o GET posterior não mostra C.
+- when (edição de nome e preço): editar nome E preço de P (R$ 50,00 → R$ 75,00) como organizador dono e GET `/` sem login
+- then (edição de nome e preço): a vitrine mostra o novo nome e `R$ 75,00` de P (e não mais `R$ 50,00` nem o nome antigo).
 
 #### `F04-HTTP-02` — esgotado (R07; X-F03-F04-1)
 - given: evento lotação 1 com 1 ingresso pendente (compra pela vitrine com `…0003`)
@@ -41,7 +45,7 @@
 
 #### `F04-UI-02` — compra pela interface (R06, R08, R09)
 - when: cadastrar participante novo pela UI; abrir evento (lotação ≥ 2, R$ 100,00); comprar com `4000000000000001`; abrir Meus ingressos; recarregar até 5 s
-- then: logo após a compra o ingresso aparece **pendente** com evento e código (8 chars); em ≤ 5 s recarregando, **confirmado**; screenshots de ambos os estados.
+- then: logo após a compra o ingresso aparece **pendente** com evento e código (8 chars); em ≤ 5 s recarregando, **confirmado**; screenshots de ambos os estados; no shell/ORM, o `Ticket` criado (localizado pelo código exibido) tem `channel="web"`, `buyer` = o participante cadastrado e `buyer_email` = e-mail da conta.
 
 #### `F04-HTTP-03` — pendente ocupa vaga; recusa libera (R05, R08)
 - when: com lotação 1, participante compra com `4000000000000002`; GET `/eventos/<id>/` imediatamente e após 6 s
@@ -53,8 +57,8 @@
 - then: cada um vê apenas os próprios: evento, rótulo (`pendente|confirmado|recusado|cancelado|estornado`) e código; códigos do outro não aparecem.
 
 #### `F04-HTTP-05` — erros de compra
-- when: POST comprar com `card_number=123`; POST em evento rascunho; em evento inexistente `evt_zzzz9999`
-- then: primeiro mostra "Número do cartão inválido" e não cria ingresso; segundo e terceiro 404 com "Evento indisponível".
+- when: POST comprar com `card_number=123`; POST em evento rascunho; em evento inexistente `evt_zzzz9999`; POST em evento `cancelled` (publicado e depois marcado `cancelled` via ORM) com cartão válido
+- then: primeiro mostra "Número do cartão inválido" e não cria ingresso; segundo e terceiro 404 com "Evento indisponível"; o POST em evento `cancelled` também responde 404 "Evento indisponível" e não cria ingresso.
 
 #### `F04-HTTP-06` — papéis e CSRF
 - when: visitante POST comprar; organizador A POST comprar e GET `/meus-ingressos/`; participante POST sem token

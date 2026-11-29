@@ -41,6 +41,8 @@ Convenção dos itens: criar eventos publicados de teste no shell com `events.se
 - given: evento publicado lotação 5
 - when: `purchase_ticket(..., card="4000000000000003", channel="api")` cronometrado
 - then: retorna em < 1 s com `status="pending"`; existe um `PaymentJob(state=scheduled)` com `due_at` entre +30 s e +40 s; `available_seats` caiu 1.
+- when (atomicidade): com `unittest.mock.patch("tickets.services.PaymentJob.objects.create", side_effect=RuntimeError("falha injetada"))`, chamar `purchase_ticket` num evento publicado e capturar a exceção
+- then (atomicidade): a exceção se propaga e nenhum `Ticket` permanece no evento (`Ticket.objects.filter(event=…).count()` inalterado) nem `PaymentJob` novo, pois ticket e job são criados na mesma transação.
 
 #### `F03-SVC-02` — id, código e preço (R09)
 - when: 3 compras no mesmo evento (preço R$ 100,00)
@@ -56,7 +58,7 @@ Convenção dos itens: criar eventos publicados de teste no shell com `events.se
 - then: `SoldOut`; total de `Ticket` do evento permanece 1.
 
 #### `F03-SVC-05` — concorrência (R07)
-- when: `pytest src/tickets -k concurrency -v` e, adicionalmente, script no shell com 30 threads/conexões × 3 eventos novos de lotação 5
+- when: `./scripts/gates.sh tickets -k concurrency -v` e, adicionalmente, script no shell com 30 threads/conexões × 3 eventos novos de lotação 5
 - then: em todas as rodadas exatamente 5 sucessos e 25 `SoldOut`; `occupied_seats == 5`; o teste cobre ≥ 10 rodadas.
 
 #### `F03-SVC-06` — cartão inválido e sigilo
@@ -86,8 +88,8 @@ Convenção dos itens: criar eventos publicados de teste no shell com `events.se
 - then: o ticket vira `confirmed` apenas após o worker voltar; job `applied` com um único `processed_at`; chamadas extras retornam 0 e não alteram nada.
 
 #### `F03-WRK-04` — descarte (R11)
-- when: comprar com `…0001` e, antes do vencimento, pelo shell marcar o evento `cancelled` sob `lock_event` (ou o ticket `cancelled`); esperar o worker
-- then: status do ticket não muda; job `discarded`.
+- when: executar os DOIS ramos, cada um com uma compra `…0001` própria e antes do vencimento: (a) pelo shell marcar o evento `cancelled` sob `lock_event` (ticket segue `pending`); (b) em outro evento publicado, marcar o ticket `cancelled` (ORM, evento segue publicado); esperar o worker em ambos
+- then: em ambos os ramos o status do ticket não muda (a: `pending`; b: `cancelled`) e o job fica `discarded`.
 
 #### `F03-SVC-09` — `cancel_event_tickets` (R11)
 - given: evento com 1 confirmed, 1 confirmed com `checked_in=True`, 1 pending, 1 declined
@@ -106,10 +108,10 @@ Convenção dos itens: criar eventos publicados de teste no shell com `events.se
 - then: primeiro grava `buyer_id` do participante e `channel=web`; segundo `buyer_id` nulo e `channel=api`; mesmo código de serviço.
 
 #### `F03-SVC-13` — R03 com ingressos reais (X-F02-F03-1)
-- given: lotação 5; 2 pending + 1 confirmed + 1 declined + 1 cancelled
+- given: lotação 5; 2 pending + 1 confirmed + 1 declined + 1 cancelled + 1 refunded (ocupadas continuam 3)
 - when: `update_event` com capacidade 2; 3; 4; 10
 - then: 2 rejeitado ("…ocupadas (3)"); 3, 4 e 10 aceitos.
 
 #### `F03-SVC-14` — compra × edição concorrentes (X-F02-F03-4)
-- when: `pytest src/tickets -k edit_vs_purchase -v` (threads: N compras concorrentes e edições reduzindo a lotação em passos)
+- when: `./scripts/gates.sh tickets -k edit_vs_purchase -v` (threads: N compras concorrentes e edições reduzindo a lotação em passos)
 - then: no fim `occupied_seats <= capacity` em todas as rodadas e nenhuma edição aceita deixou capacidade menor que ocupadas.

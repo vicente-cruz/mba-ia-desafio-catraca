@@ -1,6 +1,6 @@
 # Spec — F06 Check-in e cancelamento
 
-Requisitos: `docs/PRD.md` §6 F06, ACs F06-AC1..7, cross X-F02-F06-1, X-F03-F06-1..3. Consome F02 (`lock_event`, `register_manage_panel`, `get_owned_event_or_404`, constantes) e F03 (`Ticket`, `get_ticket_by_code`, `cancel_event_tickets`, status).
+Requisitos: `docs/PRD.md` §6 F06, ACs F06-AC1..7, cross X-F01-F06-1, X-F02-F06-1, X-F03-F06-1..3. Consome F01 (`organizer_required`, guarda de acesso das rotas), F02 (`lock_event`, `register_manage_panel`, `get_owned_event_or_404`, constantes) e F03 (`Ticket`, `get_ticket_by_code`, `cancel_event_tickets`, status).
 
 ## Decisões técnicas
 - App `src/operations/` (sem models/migrations). `AppConfig.ready()` registra os painéis `checkin` (order 20) e `cancel` (order 30) via `events.registry.register_manage_panel`.

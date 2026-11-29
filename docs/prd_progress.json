@@ -9,13 +9,13 @@
       "wave": 1,
       "dependencies": [],
       "status": "done",
-      "cycles": 2,
+      "cycles": 3,
       "failure_reason": null,
       "branch": "feature/F01-autenticacao-perfis",
       "pr": null,
-      "report_path": "docs/F01-autenticacao-perfis/eval-report-2026-11-28T18-47-04Z.md",
+      "report_path": "docs/F01-autenticacao-perfis/eval-report-2026-11-29T03-26-50Z.md",
       "started_at": "2026-11-28T18:37:13Z",
-      "updated_at": "2026-11-28T18:47:16Z",
+      "updated_at": "2026-11-29T03:27:02Z",
       "completed_at": "2026-11-28T18:47:16Z"
     },
     "F02": {
@@ -26,13 +26,13 @@
         "F01"
       ],
       "status": "done",
-      "cycles": 1,
+      "cycles": 2,
       "failure_reason": null,
       "branch": "feature/F02-gestao-eventos",
       "pr": null,
-      "report_path": "docs/F02-gestao-eventos/eval-report-2026-11-28T18-55-42Z.md",
+      "report_path": "docs/F02-gestao-eventos/eval-report-2026-11-29T03-20-37Z.md",
       "started_at": "2026-11-28T18:48:14Z",
-      "updated_at": "2026-11-28T18:56:22Z",
+      "updated_at": "2026-11-29T03:26:09Z",
       "completed_at": "2026-11-28T18:56:22Z"
     },
     "F03": {
@@ -44,13 +44,13 @@
         "F02"
       ],
       "status": "done",
-      "cycles": 1,
+      "cycles": 2,
       "failure_reason": null,
       "branch": "feature/F03-compras-pagamentos",
       "pr": null,
-      "report_path": "docs/F03-compras-pagamentos/eval-report-2026-11-28T19-37-10Z.md",
+      "report_path": "docs/F03-compras-pagamentos/eval-report-2026-11-29T03-31-06Z.md",
       "started_at": "2026-11-28T19:29:53Z",
-      "updated_at": "2026-11-28T19:37:24Z",
+      "updated_at": "2026-11-29T03:31:40Z",
       "completed_at": "2026-11-28T19:37:24Z"
     },
     "F04": {
@@ -63,13 +63,13 @@
         "F03"
       ],
       "status": "done",
-      "cycles": 1,
+      "cycles": 2,
       "failure_reason": null,
       "branch": "feature/F04-vitrine-meus-ingressos",
       "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/1",
-      "report_path": "docs/F04-vitrine-meus-ingressos/eval-report-2026-11-28T19-55-00Z.md",
+      "report_path": "docs/F04-vitrine-meus-ingressos/eval-report-2026-11-29T03-11-07Z.md",
       "started_at": "2026-11-28T19:41:38Z",
-      "updated_at": "2026-11-28T19:50:22Z",
+      "updated_at": "2026-11-29T03:11:32Z",
       "completed_at": "2026-11-28T19:50:22Z"
     },
     "F05": {
@@ -81,13 +81,13 @@
         "F03"
       ],
       "status": "done",
-      "cycles": 1,
+      "cycles": 3,
       "failure_reason": null,
       "branch": "feature/F05-api-parceiros",
       "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/2",
-      "report_path": "docs/F05-api-parceiros/eval-report-2026-11-28T19-53-17Z.md",
+      "report_path": "docs/F05-api-parceiros/eval-report-2026-11-29T03-20-08Z.md",
       "started_at": "2026-11-28T19:41:24Z",
-      "updated_at": "2026-11-28T19:53:37Z",
+      "updated_at": "2026-11-29T03:20:24Z",
       "completed_at": "2026-11-28T19:53:37Z"
     },
     "F06": {
@@ -95,17 +95,18 @@
       "priority": 1,
       "wave": 4,
       "dependencies": [
+        "F01",
         "F02",
         "F03"
       ],
       "status": "done",
-      "cycles": 1,
+      "cycles": 2,
       "failure_reason": null,
       "branch": "feature/F06-checkin-cancelamento",
       "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/3",
-      "report_path": "docs/F06-checkin-cancelamento/eval-report-2026-11-28T19-58-30Z.md",
+      "report_path": "docs/F06-checkin-cancelamento/eval-report-2026-11-29T03-19-29Z.md",
       "started_at": "2026-11-28T19:46:40Z",
-      "updated_at": "2026-11-28T19:57:52Z",
+      "updated_at": "2026-11-29T03:19:50Z",
       "completed_at": "2026-11-28T19:57:52Z"
     },
     "F07": {
@@ -120,13 +121,13 @@
         "F06"
       ],
       "status": "done",
-      "cycles": 3,
+      "cycles": 4,
       "failure_reason": null,
       "branch": "feature/F07-painel-evento",
       "pr": "https://github.com/vicente-cruz/mba-ia-desafio-catraca/pull/4",
-      "report_path": "docs/F07-painel-evento/eval-report-2026-11-28T20-40-58Z.md",
+      "report_path": "docs/F07-painel-evento/eval-report-2026-11-29T03-33-56Z.md",
       "started_at": "2026-11-28T20:03:30Z",
-      "updated_at": "2026-11-28T20:41:22Z",
+      "updated_at": "2026-11-29T03:34:14Z",
       "completed_at": "2026-11-28T20:41:22Z"
     }
   }
