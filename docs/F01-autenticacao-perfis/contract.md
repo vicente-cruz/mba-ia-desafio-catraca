@@ -33,8 +33,8 @@
 - then: após cadastro há indicação do usuário logado; após Sair aparece "Entrar"; após login volta logado (screenshot).
 
 #### `F01-HTTP-02` — duplicidade e e-mail inválido
-- when: POST cadastro com o e-mail de F01-HTTP-01 em maiúsculas; POST com `email=invalido`; POST com `name` vazio
-- then: cada resposta 200 com mensagens "Este e-mail já está cadastrado", "Informe um e-mail válido", "Informe o seu nome"; contagem de usuários inalterada.
+- when: POST cadastro com o e-mail de F01-HTTP-01 em maiúsculas; POST com `email=invalido`; POST com `name` vazio; POST com `email` vazio; POST com `password` vazia
+- then: cada resposta 200 com mensagens "Este e-mail já está cadastrado", "Informe um e-mail válido", "Informe o seu nome", "Informe um e-mail válido", "A senha deve ter ao menos 8 caracteres"; contagem de usuários inalterada após cada POST.
 
 #### `F01-HTTP-03` — senha curta
 - when: POST cadastro com senha `abc123`
@@ -57,7 +57,8 @@
 - then: exit 0 sempre; `User.objects.filter(email__in=[3 e-mails]).count() == 3` e roles `organizer, organizer, participant`.
 
 #### `F01-HTTP-07` — credenciais da seed funcionam
-- when: login com os três usuários da seed
+- given: estado resultante de F01-CLI-01 (seed executada 2× e `./scripts/down.sh && ./scripts/up.sh` concluído)
+- when: nesse estado, login com os três usuários da seed
 - then: organizadores → 302 para `/organizador/`; participante → 302 para `/`.
 
 #### `F01-SVC-01` — guardas
