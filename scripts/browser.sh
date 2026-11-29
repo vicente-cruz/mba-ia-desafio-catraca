@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Executa um script Node de Playwright em container oficial (Chromium incluído), na rede do host.
-# Uso: scripts/browser.sh caminho/do/script.mjs   (o script usa: import { chromium } from 'playwright')
+# Uso: scripts/browser.sh caminho/do/script.mjs   (o script usa: import {createRequire} from 'module'; const {chromium}=createRequire('/pwcache/')('playwright'))
 # Screenshots: salve sob o diretório do repositório (montado em /work).
 set -euo pipefail
 . "$(dirname "$0")/env.sh"

@@ -1,0 +1,84 @@
+ Image catraca-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 536B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 386B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 1.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 122B done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 460.49kB 0.0s done
+#7 DONE 0.0s
+
+#8 [2/6] WORKDIR /app
+#8 CACHED
+
+#9 [3/6] COPY requirements.txt .
+#9 CACHED
+
+#10 [4/6] RUN pip install --no-cache-dir -r requirements.txt && apt-get update -qq && apt-get install -y -qq --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [5/6] COPY . .
+#11 DONE 0.1s
+
+#12 [6/6] WORKDIR /app/src
+#12 DONE 0.1s
+
+#13 exporting to oci image format
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:70008a3acd78d8c26cc24da04124b98437cf3da5981b901473ee16307f4272d7 0.0s done
+#13 exporting config sha256:16668a05c1cd516915e4dcbf3faa9374e1993d8c3b324c58ec04fa938def454d 0.0s done
+#13 sending tarball
+#13 sending tarball 1.9s done
+#13 DONE 2.1s
+
+#14 importing to docker
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image catraca-web Built 
+ Container catraca-db-1 Running 
+ Container catraca-db-1 Waiting 
+ Container catraca-db-1 Healthy 
+== gate: ruff
+ Container catraca-web-run-8488d38e76e8 Creating 
+ Container catraca-web-run-8488d38e76e8 Created 
+All checks passed!
+== gate: django check
+ Container catraca-web-run-8857b90888d8 Creating 
+ Container catraca-web-run-8857b90888d8 Created 
+System check identified no issues (0 silenced).
+== gate: migrations em dia
+ Container catraca-web-run-d0dd5b231c9d Creating 
+ Container catraca-web-run-d0dd5b231c9d Created 
+No changes detected
+== gate: pytest
+ Container catraca-web-run-420ae022b507 Creating 
+ Container catraca-web-run-420ae022b507 Created 
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+.......................                                                  [100%]
+167 passed in 87.98s (0:01:27)
+GATES OK
+EXIT=0

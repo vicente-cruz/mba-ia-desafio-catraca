@@ -13,6 +13,8 @@ Linux/WSL com Docker (Compose v2) e `curl`. Nada mais: runtimes Python ficam em 
 | Gates (ruff, `manage.py check`, migrations em dia, pytest em PostgreSQL real) | `./scripts/gates.sh [args do pytest]` |
 | Navegador (screenshots/UI) | `./scripts/browser.sh script.mjs` |
 
+Para um banco virgem (por exemplo, antes de rodar o fluxo de avaliação em uma máquina que já subiu o projeto), use `./scripts/down.sh --clean` antes de `./scripts/up.sh`; sem `--clean` o volume do banco é reaproveitado.
+
 `./scripts/up.sh` imprime `WEB=… API=…` (por padrão `http://localhost:8000`; `WEB` e `API` são o mesmo endereço). Em worktrees git, projeto Compose e porta são derivados do caminho (`scripts/env.sh`), então ambientes não colidem. Há proxy HTTP em algumas máquinas: use `curl --noproxy '*'` para `localhost`.
 
 ## Credenciais da seed
@@ -74,4 +76,6 @@ Limitação: as branches só foram publicadas depois da avaliação; os PRs #1�
 - Os horários escritos no cabeçalho de alguns relatórios de avaliação (F01 rodada 1, F04, F06) são os que o avaliador declarou e podem ser posteriores ao commit que os criou; como relatórios são imutáveis, não foram alterados. O horário confiável é o do commit (`git log`). Os horários de `docs/prd_progress.json` são derivados dos commits de merge.
 
 ## Validação final
-Fluxo do avaliador (passos 1–18) executado por um validador independente em clone limpo da `main` publicada (SHA `5806315`), em modo padrão com atrasos reais: todos PASS. Relatório e evidências em `docs/final-validation/`.
+Fluxo do avaliador (passos 1–18) executado por um validador independente em clone limpo da `main` publicada, com Docker, modo padrão e atrasos reais do gateway:
+- Rodada 1, SHA `5806315`: todos PASS (`docs/final-validation/`).
+- Rodada 2, após o saneamento da auditoria externa, SHA `217b072`: todos PASS, gates exit 0 com 167 testes e cinco rajadas de 30 compras (todas 5×202/25×409, cinco confirmados em até 4,44 s) (`docs/final-validation/rodada-2/`). Desde `59d525b` só mudaram `docs/` e `README.md`; a entrega final altera ainda apenas um comentário de `scripts/browser.sh` e este README.
