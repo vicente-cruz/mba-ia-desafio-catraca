@@ -136,7 +136,7 @@ Compras pela API não têm conta de participante, mas contam para lotação, pai
 **Error Handling:** todos os erros em JSON; sem CSRF nas rotas da API.
 
 ### F06. Check-in e cancelamento (app `operations`)
-**Consumes:** F02 (`lock_event`, painéis de gestão, dono, status); F03 (`Ticket`, `get_ticket_by_code`, `cancel_event_tickets`, status).
+**Consumes:** F01 (`organizer_required`); F02 (`lock_event`, painéis de gestão, dono, status); F03 (`Ticket`, `get_ticket_by_code`, `cancel_event_tickets`, status).
 **Provides:** painéis "Check-in" e "Cancelar evento" na página de gestão; `checkin(event, code)` e `cancel_event(event)` — (F07 verifica estados resultantes).
 **Capabilities:**
 - Check-in (POST `/organizador/eventos/<id>/checkin/`): sob `lock_event`, a **primeira** situação verdadeira define a mensagem (R10): (1) código inexistente ou de outro evento → `Ingresso inválido para este evento`; (2) evento cancelado → `Evento cancelado`; (3) ingresso não `confirmed` → `Ingresso não confirmado`; (4) já feito check-in → `Ingresso já utilizado`; (5) senão marca `checked_in` e exibe `Entrada liberada`. Código normalizado (trim, maiúsculas). Check-in simultâneo do mesmo código: exatamente um `Entrada liberada`.
@@ -166,7 +166,7 @@ Compras pela API não têm conta de participante, mas contam para lotação, pai
 | F03 | Núcleo de compras e pagamentos | 1 | F01, F02 |
 | F04 | Vitrine e Meus ingressos | 1 | F01, F02, F03 |
 | F05 | API de parceiros | 1 | F02, F03 |
-| F06 | Check-in e cancelamento | 1 | F02, F03 |
+| F06 | Check-in e cancelamento | 1 | F01, F02, F03 |
 | F07 | Painel do evento | 2 | F02, F03, F04, F05, F06 |
 
 ### 8.2 Foundation
@@ -190,6 +190,7 @@ graph TD
   F02 --> F05[API]
   F03 --> F05
   F02 --> F06[Checkin/Cancel]
+  F01 --> F06
   F03 --> F06
   F02 --> F07[Painel]
   F03 --> F07
@@ -292,6 +293,7 @@ Cada critério tem ID único e é verificado por ao menos um item do contrato da
 | **X-F01-F02-1** | F01→F02 | Organizador A da seed cria evento e é o dono; participante e visitante são barrados em `/organizador/…` pelas guardas de F01. |
 | **X-F01-F03-1** | F01→F03 | Compra com `buyer_user` de F01 grava o comprador; compra de canal API grava comprador nulo e ambos usam o mesmo serviço. |
 | **X-F01-F04-1** | F01→F04 | Participante criado pelo cadastro de F01 compra na vitrine e vê só os seus ingressos; visitante é levado ao login; organizador recebe 403. |
+| **X-F01-F06-1** | F01→F06 | Participante e visitante são barrados por `organizer_required` no check-in e no cancelamento (participante 403; visitante → `/entrar/?next=…`); o organizador dono acessa; o mesmo comportamento vale via HTTP e pela interface. |
 | **X-F02-F03-1** | F02→F03 | (R03) Com ingressos `pending`/`confirmed` ocupando N vagas, reduzir a lotação abaixo de N é rejeitado, igual a N é aceito, aumentar é aceito; `declined`/`cancelled`/`refunded` não contam. |
 | **X-F02-F03-2** | F02→F03 | (R02) Só evento publicado e não cancelado aceita compra; rascunho/cancelado → `EventNotAvailable`. |
 | **X-F02-F03-3** | F02→F03 | (R03) Mudar o preço no evento vale só para compras posteriores. |
@@ -327,7 +329,7 @@ Cada critério tem ID único e é verificado por ao menos um item do contrato da
 | R10 | F06-AC1, F06-AC2, X-F03-F06-2 |
 | R11 | F02-AC5, F03-AC11, F03-AC12, F06-AC3, F06-AC4, F06-AC5, X-F03-F06-1, X-F06-F07-2 |
 | R12 | F07-AC1, F07-AC2, F07-AC3, X-F03-F07-1, X-F06-F07-1 |
-| R13 | F02-AC7, F06-AC6, F07-AC4, X-F02-F06-1, X-F02-F07-1 |
+| R13 | F02-AC7, F06-AC6, F07-AC4, X-F01-F06-1, X-F02-F06-1, X-F02-F07-1 |
 
 ## 10. Decisões técnicas e premissas
 - **Stack**: Django 5.2 LTS + Python 3.13, PostgreSQL 17, worker Python (`manage.py run_worker`), gunicorn (4 processos × 8 threads), Docker Compose. Monólito modular na mesma origem (UI e API). Justificativa: sessões/CSRF/hash/ORM/migrations/`select_for_update` nativos, sem Redis/Celery.

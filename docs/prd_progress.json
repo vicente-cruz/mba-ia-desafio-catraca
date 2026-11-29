@@ -95,6 +95,7 @@
       "priority": 1,
       "wave": 4,
       "dependencies": [
+        "F01",
         "F02",
         "F03"
       ],
