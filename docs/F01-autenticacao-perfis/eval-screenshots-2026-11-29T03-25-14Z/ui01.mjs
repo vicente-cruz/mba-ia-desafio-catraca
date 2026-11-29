@@ -1,0 +1,17 @@
+import {createRequire} from 'module'; const {chromium}=createRequire('/pwcache/')('playwright');
+const web=process.env.CATRACA_WEB; const dir=process.argv[2];
+const email=`ui-${Date.now()}@example.com`;
+const b=await chromium.launch(); const p=await b.newPage();
+await p.goto(web+'/cadastro/'); await p.screenshot({path:dir+'/01-cadastro.png'});
+await p.fill('[name=name]','Bia UI'); await p.fill('[name=email]',email); await p.fill('[name=password]','Senha1234');
+await p.click('button[type=submit]'); await p.waitForLoadState();
+console.log('after signup', p.url(), (await p.content()).includes(email), (await p.content()).includes('Sair'));
+await p.screenshot({path:dir+'/02-logado-pos-cadastro.png'});
+await p.click('text=Sair'); await p.waitForLoadState();
+const c=await p.content(); console.log('after sair', p.url(), c.includes('Entrar'), c.includes(email));
+await p.screenshot({path:dir+'/03-pos-sair.png'});
+await p.goto(web+'/entrar/'); await p.fill('[name=email]',email); await p.fill('[name=password]','Senha1234');
+await p.click('button[type=submit]'); await p.waitForLoadState();
+const c2=await p.content(); console.log('after login', p.url(), c2.includes(email), c2.includes('Sair'));
+await p.screenshot({path:dir+'/04-pos-login.png'});
+await b.close();
