@@ -58,7 +58,7 @@ Convenção dos itens: criar eventos publicados de teste no shell com `events.se
 - then: `SoldOut`; total de `Ticket` do evento permanece 1.
 
 #### `F03-SVC-05` — concorrência (R07)
-- when: `pytest src/tickets -k concurrency -v` e, adicionalmente, script no shell com 30 threads/conexões × 3 eventos novos de lotação 5
+- when: `./scripts/gates.sh tickets -k concurrency -v` e, adicionalmente, script no shell com 30 threads/conexões × 3 eventos novos de lotação 5
 - then: em todas as rodadas exatamente 5 sucessos e 25 `SoldOut`; `occupied_seats == 5`; o teste cobre ≥ 10 rodadas.
 
 #### `F03-SVC-06` — cartão inválido e sigilo
@@ -113,5 +113,5 @@ Convenção dos itens: criar eventos publicados de teste no shell com `events.se
 - then: 2 rejeitado ("…ocupadas (3)"); 3, 4 e 10 aceitos.
 
 #### `F03-SVC-14` — compra × edição concorrentes (X-F02-F03-4)
-- when: `pytest src/tickets -k edit_vs_purchase -v` (threads: N compras concorrentes e edições reduzindo a lotação em passos)
+- when: `./scripts/gates.sh tickets -k edit_vs_purchase -v` (threads: N compras concorrentes e edições reduzindo a lotação em passos)
 - then: no fim `occupied_seats <= capacity` em todas as rodadas e nenhuma edição aceita deixou capacidade menor que ocupadas.

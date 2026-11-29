@@ -62,7 +62,7 @@
 - then: organizadores → 302 para `/organizador/`; participante → 302 para `/`.
 
 #### `F01-SVC-01` — guardas
-- given: view de teste/rota `/organizador/` (se F02 ainda não existe, executar via `pytest src/accounts/tests -k permissions`)
+- given: view de teste/rota `/organizador/` (se F02 ainda não existe, executar via `./scripts/gates.sh accounts/tests -k permissions`)
 - when: visitante, participante, organizador acessam rota decorada com `organizer_required`, e com `participant_required`
 - then: visitante 302 `/entrar/?next=…`; papel errado 403; papel certo 200.
 

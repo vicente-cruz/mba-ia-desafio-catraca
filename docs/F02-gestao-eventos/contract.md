@@ -61,7 +61,7 @@ Observação: o provedor de ocupação real (F03) não existe nesta feature; F02
 #### `F02-HTTP-05` — página de gestão (R04)
 - when: GET `/organizador/eventos/<id>/` como dono
 - then: 200 com nome, local, lotação, preço `R$ 100,00`, status; URL estável (mesmo GET repetido igual); o id está na URL.
-- when (painéis registrados e ordem): no checkout integrado, publicar o evento e `curl … | grep -o 'data-panel="[a-z]*"'` na gestão; no checkout só com F02 (ou adicionalmente), `./scripts/gates.sh src/events/tests -k panels` (executa `test_panels_order_and_none` e `test_manage_panels_rendered_in_order`)
+- when (painéis registrados e ordem): no checkout integrado, publicar o evento e `curl … | grep -o 'data-panel="[a-z]*"'` na gestão; no checkout só com F02 (ou adicionalmente), `./scripts/gates.sh events/tests -k panels` (executa `test_panels_order_and_none` e `test_manage_panels_rendered_in_order`)
 - then (painéis): no checkout integrado, a gestão do evento publicado lista as seções `dashboard`, `checkin`, `cancel`, exatamente nesta ordem (registro com order 10, 20, 30; em rascunho o painel `cancel` é omitido e restam `dashboard`, `checkin`); o `pytest -k panels` passa, comprovando ordem por `order` e omissão de painel que devolve `None`.
 
 #### `F02-UI-01` — fluxo na interface
@@ -84,6 +84,6 @@ Observação: o provedor de ocupação real (F03) não existe nesta feature; F02
 
 #### `F02-SVC-04` — `lock_event` (protocolo R07)
 - when: thread A abre `transaction.atomic()` e chama `lock_event(id)` mantendo a transação; thread B tenta `Event.objects.select_for_update(nowait=True).get(...)` e, em outro caso, `update_event`
-- then: B com `nowait` falha com `OperationalError`/`DatabaseError` (linha bloqueada); `update_event` espera e conclui só após A confirmar; confirmar com `pytest src/events -k lock`.
+- then: B com `nowait` falha com `OperationalError`/`DatabaseError` (linha bloqueada); `update_event` espera e conclui só após A confirmar; confirmar com `./scripts/gates.sh events -k lock`.
 - when (publicar): repetir o caso de espera com `publish_event(id, dono)` em vez de `update_event` (A mantém `lock_event`; B chama `publish_event` numa thread)
 - then (publicar): `publish_event` espera e conclui (status `published`) só após A confirmar a transação; antes disso a thread de B segue bloqueada.
