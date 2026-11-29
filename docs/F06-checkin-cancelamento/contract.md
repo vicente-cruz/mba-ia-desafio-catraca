@@ -18,6 +18,7 @@
 | F06-AC5 | F06-HTTP-05 |
 | F06-AC6 | F06-HTTP-06 |
 | F06-AC7 | F06-SVC-01 |
+| X-F01-F06-1 | F06-HTTP-06, F06-UI-01 |
 | X-F02-F06-1 | F06-HTTP-06, F06-HTTP-03, F06-UI-01 |
 | X-F03-F06-1 | F06-HTTP-04, F06-HTTP-05 |
 | X-F03-F06-2 | F06-HTTP-01, F06-HTTP-05 |
@@ -33,7 +34,8 @@
 
 #### `F06-UI-01` — painéis na gestão e check-in pela UI
 - when: como A abrir a página de gestão de E publicado; usar o campo de check-in; depois cancelar pelo botão
-- then: formulário de check-in e botão "Cancelar evento" aparecem na página de F02; a mensagem aparece na tela; após cancelar o botão some e aparece "Evento cancelado" (screenshots).
+- when (guarda na interface): no navegador, como participante logado e como visitante, abrir a URL de gestão do evento de A (onde ficam os painéis de check-in e cancelar)
+- then: formulário de check-in e botão "Cancelar evento" aparecem na página de F02; a mensagem aparece na tela; após cancelar o botão some e aparece "Evento cancelado" (screenshots); como participante a página responde 403 e como visitante redireciona para `/entrar/?next=…`, sem exibir os painéis (mesmo comportamento do HTTP, X-F01-F06-1).
 
 #### `F06-HTTP-02` — check-in simultâneo (R10)
 - when: 10 POSTs concorrentes (`xargs -P 10`) com o mesmo código confirmado ainda não usado
@@ -55,8 +57,8 @@
 - then: T5 `cancelled` e T6 `refunded` durante todo o período (inclusive 45 s depois); check-in de T6 responde `Evento cancelado`; no evento cancelado, `ZZZZZZZZ` e o código de C3 respondem `Ingresso inválido para este evento` (inexistente/outro evento precede o cancelamento); o check-in de T7 (já tinha check-in e foi estornado) responde `Evento cancelado`.
 
 #### `F06-HTTP-06` — isolamento (R13)
-- when: B faz POST checkin/cancelar no evento de A; participante e visitante idem
-- then: B → 404 e nenhum efeito (status e `checked_in` iguais); participante 403; visitante → login.
+- when: B faz POST checkin/cancelar no evento de A; participante e visitante idem; como contraprova, A (dono) faz POST checkin (e POST cancelar num evento publicado separado `E2`)
+- then: B → 404 e nenhum efeito (status e `checked_in` iguais); participante 403 em checkin e em cancelar; visitante 302 `/entrar/?next=…` em checkin e em cancelar; o dono A é aceito (check-in responde 200 com uma das mensagens de R10; cancelar de `E2` responde 302 e `E2` fica `cancelled`), comprovando `organizer_required` (X-F01-F06-1).
 
 #### `F06-SVC-01` — concorrência com cancelamento (R07/R11)
 - when: `pytest src/operations -k "cancel_vs_purchase or checkin_concurrent" -v`
